@@ -2,6 +2,112 @@ import React from 'react';
 import { ArrowLeft, Printer, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+const sectionHeadingStyle = {
+  fontSize: '12.5px',
+  fontWeight: '700',
+  color: '#000000',
+  letterSpacing: '0.6px',
+  margin: '0 0 8px 0',
+  borderBottom: '1px solid #d1d5db',
+  paddingBottom: '3px',
+  textTransform: 'uppercase',
+};
+
+const bulletListStyle = {
+  margin: '0',
+  paddingLeft: '18px',
+  fontSize: '11px',
+  color: '#222222',
+  lineHeight: '1.45',
+  listStyleType: 'disc',
+};
+
+const skillsData = [
+  { label: 'Frontend', value: 'React.js, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite' },
+  { label: 'Backend & APIs', value: 'Spring Boot, Node.js (Express), RESTful APIs, JWT Authentication, Microservices, Workflow Design, Python (Django, FastAPI), JSP' },
+  { label: 'Databases', value: 'MongoDB (schema and data model design), MongoDB Atlas, PostgreSQL, MySQL, SQL' },
+  { label: 'Cloud & DevOps', value: 'AWS (EC2), Docker, Docker Compose, GitLab CI/CD, PM2, Git, GitHub, Vercel, Render' },
+  { label: 'Testing & Concepts', value: 'Jest (unit tests for AI-generated code), Postman, RBAC, Data Structures & Algorithms, System Design, SDLC, Agile' },
+  { label: 'AI & LLM', value: 'Claude Code, Cursor, GitHub Copilot, OpenAI API, Claude, Gemini, LLM APIs' },
+];
+
+const experienceData = [
+  {
+    role: 'Full Stack Developer',
+    company: 'Procurement Genie Pvt Ltd, B2B Procurement SaaS',
+    period: 'Dec 2024 – Present',
+    bullets: [
+      'Led a 3-engineer, 7-month migration of the procurement product from a legacy Spring Boot/JSP application to a React and Node.js (MERN) stack.',
+      'Cut page load times from 3.5s to 1s (~70% faster) by combining pagination, caching, database query indexing and code splitting.',
+      'Built end-to-end procurement workflows spanning legacy Java and MERN codebases for 3 parent companies, supporting vendor onboarding, tenders, RFQs, approvals, purchase orders and auction bidding, with JWT authentication.',
+      'Created Jest and Postman tests that caught bugs before release, and set up MongoDB Atlas alerts to monitor database health.',
+      'Implemented a GitLab CI/CD pipeline that automatically tests, builds and deploys on each push, and deployed Node.js services on AWS EC2 with PM2 and Docker Compose.',
+      'Review AI-generated code changes daily with Claude Code, Cursor and GitHub Copilot, confirming correctness via Jest tests.',
+    ],
+  },
+  {
+    role: 'PHP Developer Intern',
+    company: 'V3Cube Technolabs',
+    period: 'Jan 2024 – Jun 2024',
+    bullets: [
+      'Built an admin dashboard and full CRUD module in PHP, JavaScript, HTML and CSS, adopted by the company for internal use.',
+    ],
+  },
+  {
+    role: 'Python Developer Intern',
+    company: 'Seawind Solutions',
+    period: 'Sep 2023 – Dec 2023',
+    bullets: [
+      'Processed datasets with Python, NumPy and Pandas, and contributed to full-stack development throughout the software lifecycle.',
+    ],
+  },
+];
+
+const projectsData = [
+  {
+    title: 'TodoChimp – Task Management System',
+    stack: 'React, Node.js, PostgreSQL, OpenAI API',
+    bullets: [
+      'Multi-user task delegation platform with an activity log, an analytics dashboard exposing pipeline blockages, RBAC and JWT authentication.',
+      "Multi-step task workflow on the OpenAI API: routes each task to the next owner and generates an AI summary of the prior owner's work.",
+      'Failure handling for the AI step: failed OpenAI calls are logged and retried; if the retry fails, the task proceeds without a summary, so the workflow never blocks.',
+    ],
+  },
+  {
+    title: 'AI Service – LLM Integration Platform',
+    stack: 'Microservices, LLM APIs',
+    bullets: [
+      'Centralized microservice for LLM calls across web applications, with prompt versioning, token-usage tracking and rate limiting.',
+    ],
+  },
+  {
+    title: 'Climate Hazard Trend Analyzer',
+    liveUrl: 'https://climate-hazard-analyzer-webb.vercel.app/',
+    stack: 'React, FastAPI, MongoDB Atlas',
+    bullets: [
+      'Full-stack heatwave trend app using WMO baselines and Mann-Kendall tests; cached responses return in under 500ms.',
+    ],
+  },
+  {
+    title: 'Facial Recognition Attendance System',
+    stack: 'OpenCV, FastAPI, Next.js',
+    bullets: [
+      'Real-time attendance with 99.8% matching accuracy on a tested dataset; prevents proxy check-ins.',
+    ],
+  },
+];
+
+const educationData = [
+  {
+    degree: 'Bachelor of Engineering, Computer Engineering, SAL College of Engineering',
+    details: '2021 – 2024 | CGPA: 8.0',
+  },
+  {
+    degree: 'Diploma, Computer Engineering, L.J. University',
+    details: '2019 – 2021 | CGPA: 9.0',
+  },
+];
+
 const Resume = () => {
   const handlePrint = () => {
     window.print();
@@ -187,9 +293,9 @@ const Resume = () => {
           {/* HEADER SECTION */}
           <div style={{
             textAlign: 'center',
-            marginBottom: '18px',
+            marginBottom: '16px',
             borderBottom: '1px solid #000',
-            paddingBottom: '12px',
+            paddingBottom: '10px',
           }}>
             <h1 style={{
               fontSize: '26px',
@@ -199,15 +305,15 @@ const Resume = () => {
               letterSpacing: '-0.3px',
             }}>Abhay Gadhvi</h1>
             <div style={{
-              fontSize: '13px',
+              fontSize: '12.5px',
               fontWeight: '600',
               color: '#333333',
               marginBottom: '6px',
             }}>
-              Full Stack Developer | 2+ years of experience
+              Full Stack Developer | React · Next.js · TypeScript · Node.js · PostgreSQL · MongoDB
             </div>
             <div style={{
-              fontSize: '11px',
+              fontSize: '10.5px',
               color: '#444444',
               fontWeight: '400',
               lineHeight: '1.6',
@@ -218,234 +324,110 @@ const Resume = () => {
               <span style={{ margin: '0 6px', color: '#999' }}>|</span>
               <a href="mailto:gadhviabhay11@gmail.com" className="resume-link">gadhviabhay11@gmail.com</a>
               <span style={{ margin: '0 6px', color: '#999' }}>|</span>
-              <a href="https://www.linkedin.com/in/abhay-gadhvi-4937792b2" target="_blank" rel="noreferrer" className="resume-link">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/abhay-gadhvi-full-stack-developer/" target="_blank" rel="noreferrer" className="resume-link">linkedin.com/in/abhay-gadhvi-full-stack-developer</a>
               <span style={{ margin: '0 6px', color: '#999' }}>|</span>
-              <a href="https://github.com/abhaygadhvi11" target="_blank" rel="noreferrer" className="resume-link">GitHub</a>
+              <a href="https://github.com/abhaygadhvi11" target="_blank" rel="noreferrer" className="resume-link">github.com/abhaygadhvi11</a>
               <span style={{ margin: '0 6px', color: '#999' }}>|</span>
-              <a href="https://abhaygadhvi11.github.io/my-portfolio" target="_blank" rel="noreferrer" className="resume-link">Portfolio</a>
+              <a href="https://abhaygadhvi11.github.io/my-portfolio/" target="_blank" rel="noreferrer" className="resume-link">abhaygadhvi11.github.io/my-portfolio</a>
             </div>
           </div>
 
-          {/* EXPERIENCE SECTION */}
-          <div style={{ marginBottom: '18px' }}>
-            <h2 style={{
-              fontSize: '12.5px',
-              fontWeight: '700',
-              color: '#000000',
-              letterSpacing: '0.6px',
-              margin: '0 0 8px 0',
-              borderBottom: '1px solid #d1d5db',
-              paddingBottom: '3px',
-              textTransform: 'uppercase',
-            }}>EXPERIENCE</h2>
+          {/* PROFESSIONAL SUMMARY SECTION */}
+          <div className="avoid-break" style={{ marginBottom: '16px' }}>
+            <h2 style={sectionHeadingStyle}>PROFESSIONAL SUMMARY</h2>
+            <p style={{ margin: 0, fontSize: '11px', color: '#222222', lineHeight: '1.45' }}>
+              Full Stack Developer with 3 years of experience building React, TypeScript and Node.js solutions for a B2B procurement SaaS, designing vendor and auction workflows with JWT and RBAC. Led a 3-engineer migration from Spring Boot/JSP to MERN, cutting page load time ~70% (3.5s to 1s). Use Claude Code, Cursor and GitHub Copilot daily, validated with Jest tests.
+            </p>
+          </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {/* Job 1 */}
-              <div className="avoid-break">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000' }}>
-                    Full Stack Developer
-                  </div>
-                  <div style={{ fontSize: '11px', fontWeight: '600', color: '#333333' }}>
-                    Dec 2024 – Present
-                  </div>
+          {/* SKILLS SECTION */}
+          <div className="avoid-break" style={{ marginBottom: '16px' }}>
+            <h2 style={sectionHeadingStyle}>SKILLS</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', fontSize: '11px', color: '#222222', lineHeight: '1.45' }}>
+              {skillsData.map((item) => (
+                <div key={item.label}>
+                  <strong>{item.label}:</strong> {item.value}
                 </div>
-                <div style={{ fontSize: '11.5px', fontStyle: 'italic', color: '#444444', marginBottom: '4px' }}>
-                  Procuregenie – B2B Procurement Platform
-                </div>
-                <ul style={{ margin: '0', paddingLeft: '18px', fontSize: '11px', color: '#222222', lineHeight: '1.45', listStyleType: 'disc' }}>
-                  <li style={{ marginBottom: '3px' }}>Took ownership of migrating a legacy Spring Boot and JSP application to a modern React (TypeScript) and Node.js stack, and now own new feature development on it.</li>
-                  <li style={{ marginBottom: '3px' }}>Delivered the Vendor Management, Tenders, Approvals, Purchase Order (P.O.) and RFQ modules across both the Java and MERN codebases.</li>
-                  <li style={{ marginBottom: '3px' }}>Cut page load times from 3.5s to 1s (~70% faster) using pagination, caching, database query indexing and code splitting.</li>
-                  <li style={{ marginBottom: '0px' }}>Tested all APIs with Postman, wrote unit tests, and set up a CI/CD pipeline; worked with AWS, PostgreSQL (pgAdmin) and MongoDB.</li>
-                </ul>
-              </div>
+              ))}
+            </div>
+          </div>
 
-              {/* Job 2 */}
-              <div className="avoid-break">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000' }}>
-                    PHP Developer Intern
+          {/* PROFESSIONAL EXPERIENCE SECTION */}
+          <div style={{ marginBottom: '16px' }}>
+            <h2 style={sectionHeadingStyle}>PROFESSIONAL EXPERIENCE</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {experienceData.map((job) => (
+                <div key={`${job.role}-${job.company}`} className="avoid-break">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '3px' }}>
+                    <div style={{ fontSize: '12px', color: '#000000' }}>
+                      <strong>{job.role}</strong>
+                      <span style={{ color: '#444444' }}> | </span>
+                      <span style={{ fontStyle: 'italic', color: '#444444', fontSize: '11.5px' }}>{job.company}</span>
+                    </div>
+                    <div style={{ fontSize: '11px', fontWeight: '600', color: '#333333', whiteSpace: 'nowrap' }}>
+                      {job.period}
+                    </div>
                   </div>
-                  <div style={{ fontSize: '11px', fontWeight: '600', color: '#333333' }}>
-                    Jan 2024 – Jun 2024
-                  </div>
+                  <ul style={bulletListStyle}>
+                    {job.bullets.map((bullet, idx) => (
+                      <li key={idx} style={{ marginBottom: idx === job.bullets.length - 1 ? '0px' : '2.5px' }}>{bullet}</li>
+                    ))}
+                  </ul>
                 </div>
-                <div style={{ fontSize: '11.5px', fontStyle: 'italic', color: '#444444', marginBottom: '4px' }}>
-                  v3cube Technolabs
-                </div>
-                <ul style={{ margin: '0', paddingLeft: '18px', fontSize: '11px', color: '#222222', lineHeight: '1.45', listStyleType: 'disc' }}>
-                  <li style={{ marginBottom: '3px' }}>Built an admin dashboard and a complete CRUD module using PHP, JavaScript, HTML and CSS.</li>
-                  <li style={{ marginBottom: '0px' }}>Gained hands-on grounding in PHP, Java, HTML and core web development practices.</li>
-                </ul>
-              </div>
-
-              {/* Job 3 */}
-              <div className="avoid-break">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000' }}>
-                    Python Developer Intern
-                  </div>
-                  <div style={{ fontSize: '11px', fontWeight: '600', color: '#333333' }}>
-                    Sep 2023 – Dec 2023
-                  </div>
-                </div>
-                <div style={{ fontSize: '11.5px', fontStyle: 'italic', color: '#444444', marginBottom: '4px' }}>
-                  Seawind Solutions
-                </div>
-                <ul style={{ margin: '0', paddingLeft: '18px', fontSize: '11px', color: '#222222', lineHeight: '1.45', listStyleType: 'disc' }}>
-                  <li style={{ marginBottom: '3px' }}>Used Python, NumPy and Pandas for data analysis and data manipulation tasks.</li>
-                  <li style={{ marginBottom: '0px' }}>Worked within the SDLC and contributed to full-stack web development using Python.</li>
-                </ul>
-              </div>
+              ))}
             </div>
           </div>
 
           {/* PROJECTS SECTION */}
-          <div style={{ marginBottom: '18px' }}>
-            <h2 style={{
-              fontSize: '12.5px',
-              fontWeight: '700',
-              color: '#000000',
-              letterSpacing: '0.6px',
-              margin: '0 0 8px 0',
-              borderBottom: '1px solid #d1d5db',
-              paddingBottom: '3px',
-              textTransform: 'uppercase',
-            }}>PROJECTS</h2>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
-              {/* Project 1 */}
-              <div className="avoid-break">
-                <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000', marginBottom: '3px' }}>
-                  Climate Hazard Trend Analyzer <span style={{ fontWeight: '400', fontSize: '11px', color: '#444' }}>| React, Vite, FastAPI, MongoDB Atlas, Leaflet, Chart.js</span>
-                </div>
-                <ul style={{ margin: '0', paddingLeft: '18px', fontSize: '11px', color: '#222222', lineHeight: '1.45', listStyleType: 'disc' }}>
-                  <li style={{ marginBottom: '3px' }}>Built and deployed (Vercel + Render) a full-stack app that detects heatwave events using a WMO 1991–2020 baseline and day-of-year 95th-percentile thresholds.</li>
-                  <li style={{ marginBottom: '3px' }}>Implemented OLS regression and Mann-Kendall trend tests, with strict gap handling that excludes years with over 10% missing data.</li>
-                  <li style={{ marginBottom: '0px' }}>Added MongoDB Atlas caching, rate limiting, an interactive Leaflet map and CSV export; cached responses return in under 500ms.</li>
-                </ul>
-              </div>
-
-              {/* Project 2 */}
-              <div className="avoid-break">
-                <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000', marginBottom: '3px' }}>
-                  Facial Recognition Attendance System <span style={{ fontWeight: '400', fontSize: '11px', color: '#444' }}>| Python, OpenCV, FastAPI, Next.js, PostgreSQL</span>
-                </div>
-                <ul style={{ margin: '0', paddingLeft: '18px', fontSize: '11px', color: '#222222', lineHeight: '1.45', listStyleType: 'disc' }}>
-                  <li style={{ marginBottom: '3px' }}>Built a real-time biometric attendance pipeline with OpenCV, reaching 99.8% matching accuracy on a tested dataset.</li>
-                  <li style={{ marginBottom: '0px' }}>Developed a FastAPI backend logging clock-ins to PostgreSQL within milliseconds, preventing proxy check-ins; built a live admin monitor in Next.js.</li>
-                </ul>
-              </div>
-
-              {/* Project 3 */}
-              <div className="avoid-break">
-                <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000', marginBottom: '3px' }}>
-                  AI Service – Custom Prompt & LLM Integration Platform <span style={{ fontWeight: '400', fontSize: '11px', color: '#444' }}>| Next.js, Python, OpenAI API, REST, Microservices</span>
-                </div>
-                <ul style={{ margin: '0', paddingLeft: '18px', fontSize: '11px', color: '#222222', lineHeight: '1.45', listStyleType: 'disc' }}>
-                  <li style={{ marginBottom: '3px' }}>Architected a centralized microservice for LLM calls shared by multiple web apps, with prompt versioning so prompts update without client code changes.</li>
-                  <li style={{ marginBottom: '0px' }}>Built REST endpoints with middleware for token-usage tracking and rate limiting; added caching and request pooling to cut latency and API cost.</li>
-                </ul>
-              </div>
-
-              {/* Project 4 */}
-              <div className="avoid-break">
-                <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000', marginBottom: '3px' }}>
-                  TodoChimp – Task Management & Progress System <span style={{ fontWeight: '400', fontSize: '11px', color: '#444' }}>| React, Node.js, Express, PostgreSQL, Tailwind CSS</span>
-                </div>
-                <ul style={{ margin: '0', paddingLeft: '18px', fontSize: '11px', color: '#222222', lineHeight: '1.45', listStyleType: 'disc' }}>
-                  <li style={{ marginBottom: '3px' }}>Architected a multi-user task management and delegation platform for cross-team execution, with a centralized activity log tracking every assignment and status change.</li>
-                  <li style={{ marginBottom: '3px' }}>Developed role-based state routing with live indicators ("Assigned to You", "In Review", "Pending") for managers and developers.</li>
-                  <li style={{ marginBottom: '0px' }}>Built an analytics dashboard showing completion statistics across frontend, backend and QA stages to surface pipeline blockages.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* TECHNICAL SKILLS SECTION */}
-          <div className="avoid-break" style={{ marginBottom: '18px' }}>
-            <h2 style={{
-              fontSize: '12.5px',
-              fontWeight: '700',
-              color: '#000000',
-              letterSpacing: '0.6px',
-              margin: '0 0 8px 0',
-              borderBottom: '1px solid #d1d5db',
-              paddingBottom: '3px',
-              textTransform: 'uppercase',
-            }}>TECHNICAL SKILLS</h2>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', fontSize: '11px', color: '#222222', lineHeight: '1.45' }}>
-              <div><strong>Languages:</strong> JavaScript, TypeScript, Java, Python, PHP, SQL</div>
-              <div><strong>Frontend:</strong> React.js, Next.js, Vite, Tailwind CSS, HTML5, CSS3</div>
-              <div><strong>Backend:</strong> Node.js, Express, FastAPI, Spring Boot, JSP, REST APIs, Microservices</div>
-              <div><strong>Databases:</strong> PostgreSQL, MongoDB, pgAdmin</div>
-              <div><strong>Tools & Cloud:</strong> Git, GitHub, Postman, AWS, CI/CD, Unit Testing, Vercel, Render, VS Code</div>
-              <div><strong>Data:</strong> NumPy, Pandas</div>
-              <div><strong>Core Concepts:</strong> Data Structures & Algorithms, System Design, SDLC, Agile</div>
-            </div>
-          </div>
-
-          {/* EDUCATION SECTION */}
-          <div className="avoid-break" style={{ marginBottom: '18px' }}>
-            <h2 style={{
-              fontSize: '12.5px',
-              fontWeight: '700',
-              color: '#000000',
-              letterSpacing: '0.6px',
-              margin: '0 0 8px 0',
-              borderBottom: '1px solid #d1d5db',
-              paddingBottom: '3px',
-              textTransform: 'uppercase',
-            }}>EDUCATION</h2>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000' }}>
-                    SAL College of Engineering
+          <div style={{ marginBottom: '16px' }}>
+            <h2 style={sectionHeadingStyle}>PROJECTS</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {projectsData.map((project) => (
+                <div key={project.title} className="avoid-break">
+                  <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000', marginBottom: '3px' }}>
+                    {project.title}
+                    {project.liveUrl && (
+                      <>
+                        {' ('}
+                        <a href={project.liveUrl} target="_blank" rel="noreferrer" className="resume-link" style={{ fontWeight: '600' }}>Live link</a>
+                        {')'}
+                      </>
+                    )}
+                    <span style={{ fontWeight: '400', fontStyle: 'italic', fontSize: '11px', color: '#444' }}> | {project.stack}</span>
                   </div>
-                  <div style={{ fontSize: '11px', fontWeight: '600', color: '#333333' }}>
-                    2021 – 2024
-                  </div>
+                  <ul style={bulletListStyle}>
+                    {project.bullets.map((bullet, idx) => (
+                      <li key={idx} style={{ marginBottom: idx === project.bullets.length - 1 ? '0px' : '2.5px' }}>{bullet}</li>
+                    ))}
+                  </ul>
                 </div>
-                <div style={{ fontSize: '11px', color: '#333333' }}>
-                  Bachelor of Engineering, Computer Engineering; CGPA: 8.0
-                </div>
-              </div>
-
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <div style={{ fontSize: '12px', fontWeight: '700', color: '#000000' }}>
-                    L.J. University
-                  </div>
-                  <div style={{ fontSize: '11px', fontWeight: '600', color: '#333333' }}>
-                    2019 – 2021
-                  </div>
-                </div>
-                <div style={{ fontSize: '11px', color: '#333333' }}>
-                  Diploma, Computer Engineering; CGPA: 9.0
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
           {/* CERTIFICATIONS SECTION */}
-          <div className="avoid-break" style={{ marginBottom: '0px' }}>
-            <h2 style={{
-              fontSize: '12.5px',
-              fontWeight: '700',
-              color: '#000000',
-              letterSpacing: '0.6px',
-              margin: '0 0 8px 0',
-              borderBottom: '1px solid #d1d5db',
-              paddingBottom: '3px',
-              textTransform: 'uppercase',
-            }}>CERTIFICATIONS</h2>
+          <div className="avoid-break" style={{ marginBottom: '16px' }}>
+            <h2 style={sectionHeadingStyle}>CERTIFICATIONS</h2>
+            <ul style={bulletListStyle}>
+              <li style={{ marginBottom: '2.5px' }}>Data Analytics &amp; Management – Google (Coursera)</li>
+              <li style={{ marginBottom: '0px' }}>Data Visualization – Google (Coursera)</li>
+            </ul>
+          </div>
 
-            <div style={{ fontSize: '11px', color: '#222222', lineHeight: '1.5' }}>
-              • Data Analytics & Management – Google (Coursera) &nbsp;&nbsp;•&nbsp;&nbsp; Data Visualization – Google (Coursera)
+          {/* EDUCATION SECTION */}
+          <div className="avoid-break" style={{ marginBottom: '0px' }}>
+            <h2 style={sectionHeadingStyle}>EDUCATION</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {educationData.map((edu) => (
+                <div key={edu.degree}>
+                  <div style={{ fontSize: '11.5px', fontWeight: '700', color: '#000000' }}>
+                    {edu.degree}
+                  </div>
+                  <div style={{ fontSize: '11px', color: '#333333' }}>
+                    {edu.details}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
