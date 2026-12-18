@@ -24,11 +24,11 @@ const bulletListStyle = {
 
 const skillsData = [
   { label: 'Frontend', value: 'React.js, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite' },
-  { label: 'Backend & APIs', value: 'Spring Boot, Node.js (Express), RESTful APIs, JWT Authentication, Microservices, Workflow Design, Python (Django, FastAPI), JSP' },
-  { label: 'Databases', value: 'MongoDB (schema and data model design), MongoDB Atlas, PostgreSQL, MySQL, SQL' },
-  { label: 'Cloud & DevOps', value: 'AWS (EC2), Docker, Docker Compose, GitLab CI/CD, PM2, Git, GitHub, Vercel, Render' },
-  { label: 'Testing & Concepts', value: 'Jest (unit tests for AI-generated code), Postman, RBAC, Data Structures & Algorithms, System Design, SDLC, Agile' },
-  { label: 'AI & LLM', value: 'Claude Code, Cursor, GitHub Copilot, OpenAI API, Claude, Gemini, LLM APIs' },
+  { label: 'Backend & APIs', value: 'RESTful APIs, Node.js (Express), Python (FastAPI, Django), Spring Boot, JWT Authentication, RBAC, Microservices, Workflow Design' },
+  { label: 'Databases', value: 'PostgreSQL, MySQL, SQL (queries, joins, indexing, optimisation), MongoDB, MongoDB Atlas' },
+  { label: 'AI & LLM', value: 'OpenAI API, LLM APIs, Claude Code, Cursor, GitHub Copilot, Pandas, NumPy, OpenCV' },
+  { label: 'Cloud & DevOps', value: 'AWS (EC2), Docker, Docker Compose, GitLab CI/CD, GitHub, Git, PM2, Vercel, Render' },
+  { label: 'Testing & Practices', value: 'Jest, Postman, unit and API testing, SDLC, Agile, Data Structures & Algorithms, System Design' },
 ];
 
 const experienceData = [
@@ -39,10 +39,10 @@ const experienceData = [
     bullets: [
       'Led a 3-engineer, 7-month migration of the procurement product from a legacy Spring Boot/JSP application to a React and Node.js (MERN) stack.',
       'Cut page load times from 3.5s to 1s (~70% faster) by combining pagination, caching, database query indexing and code splitting.',
-      'Built end-to-end procurement workflows spanning legacy Java and MERN codebases for 3 parent companies, supporting vendor onboarding, tenders, RFQs, approvals, purchase orders and auction bidding, with JWT authentication.',
-      'Created Jest and Postman tests that caught bugs before release, and set up MongoDB Atlas alerts to monitor database health.',
+      'Built and consumed RESTful APIs for end-to-end procurement workflows spanning legacy Java and MERN codebases (vendor onboarding, tenders, RFQs, approvals, purchase orders, auction bidding), secured with JWT and RBAC.',
+      'Wrote Jest unit tests and Postman API tests that caught bugs before release, and set up MongoDB Atlas alerts to monitor database health.',
       'Implemented a GitLab CI/CD pipeline that automatically tests, builds and deploys on each push, and deployed Node.js services on AWS EC2 with PM2 and Docker Compose.',
-      'Review AI-generated code changes daily with Claude Code, Cursor and GitHub Copilot, confirming correctness via Jest tests.',
+      'Review AI-generated code daily with Claude Code, Cursor and GitHub Copilot, confirming correctness with Jest tests.',
     ],
   },
   {
@@ -66,9 +66,9 @@ const experienceData = [
 const projectsData = [
   {
     title: 'TodoChimp – Task Management System',
-    stack: 'React, Node.js, PostgreSQL, OpenAI API',
+    stack: 'React, Node.js, REST APIs, PostgreSQL, OpenAI API',
     bullets: [
-      'Multi-user task delegation platform with an activity log, an analytics dashboard exposing pipeline blockages, RBAC and JWT authentication.',
+      'Built RESTful APIs and a React frontend for a multi-user task delegation platform with an activity log, an analytics dashboard exposing pipeline blockages, RBAC and JWT authentication.',
       "Multi-step task workflow on the OpenAI API: routes each task to the next owner and generates an AI summary of the prior owner's work.",
       'Failure handling for the AI step: failed OpenAI calls are logged and retried; if the retry fails, the task proceeds without a summary, so the workflow never blocks.',
     ],
@@ -310,7 +310,7 @@ const Resume = () => {
               color: '#333333',
               marginBottom: '6px',
             }}>
-              Full Stack Developer | React · Next.js · TypeScript · Node.js · PostgreSQL · MongoDB
+              Full Stack Developer | React · Node.js · TypeScript · Python · REST APIs · SQL &amp; NoSQL · LLM Applications
             </div>
             <div style={{
               fontSize: '10.5px',
@@ -324,11 +324,11 @@ const Resume = () => {
               <span style={{ margin: '0 6px', color: '#999' }}>|</span>
               <a href="mailto:gadhviabhay11@gmail.com" className="resume-link">gadhviabhay11@gmail.com</a>
               <span style={{ margin: '0 6px', color: '#999' }}>|</span>
-              <a href="https://www.linkedin.com/in/abhay-gadhvi-full-stack-developer/" target="_blank" rel="noreferrer" className="resume-link">linkedin.com/in/abhay-gadhvi-full-stack-developer</a>
+              <a href="https://www.linkedin.com/in/abhay-gadhvi-full-stack-developer/" target="_blank" rel="noreferrer" className="resume-link">LinkedIn</a>
               <span style={{ margin: '0 6px', color: '#999' }}>|</span>
-              <a href="https://github.com/abhaygadhvi11" target="_blank" rel="noreferrer" className="resume-link">github.com/abhaygadhvi11</a>
+              <a href="https://github.com/abhaygadhvi11" target="_blank" rel="noreferrer" className="resume-link">GitHub</a>
               <span style={{ margin: '0 6px', color: '#999' }}>|</span>
-              <a href="https://abhaygadhvi11.github.io/my-portfolio/" target="_blank" rel="noreferrer" className="resume-link">abhaygadhvi11.github.io/my-portfolio</a>
+              <a href="https://abhaygadhvi11.github.io/my-portfolio/" target="_blank" rel="noreferrer" className="resume-link">Portfolio</a>
             </div>
           </div>
 
@@ -336,7 +336,7 @@ const Resume = () => {
           <div className="avoid-break" style={{ marginBottom: '16px' }}>
             <h2 style={sectionHeadingStyle}>PROFESSIONAL SUMMARY</h2>
             <p style={{ margin: 0, fontSize: '11px', color: '#222222', lineHeight: '1.45' }}>
-              Full Stack Developer with 3 years of experience building React, TypeScript and Node.js solutions for a B2B procurement SaaS, designing vendor and auction workflows with JWT and RBAC. Led a 3-engineer migration from Spring Boot/JSP to MERN, cutting page load time ~70% (3.5s to 1s). Use Claude Code, Cursor and GitHub Copilot daily, validated with Jest tests.
+              Full Stack Developer with 3 years of experience building React, Node.js and Python applications and RESTful APIs for a B2B procurement SaaS, with JWT authentication and role-based access control. Led a 3-engineer migration from Spring Boot/JSP to React and Node.js that cut page load time ~70% (3.5s to 1s). Built LLM features on the OpenAI API, and use Claude Code, Cursor and GitHub Copilot daily, validating AI-generated code with Jest tests.
             </p>
           </div>
 
